@@ -1,0 +1,67 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# -------------------------------
+# 1. Load CSV File
+# -------------------------------
+df = pd.read_csv("yourfile.csv")    # Replace with your file name
+print("First 5 rows:")
+print(df.head())                    # Show first rows
+
+# -------------------------------
+# 2. Basic Info & Data Summary
+# -------------------------------
+print("\nSummary Info:")
+print(df.info())
+
+print("\nStatistical Summary:")
+print(df.describe())                # Mean, std, min, etc.
+
+# -------------------------------
+# 3. Handling Missing Values
+# -------------------------------
+print("\nMissing values:")
+print(df.isna().sum())
+
+# Example: Fill missing numbers with mean
+df.fillna(df.mean(numeric_only=True), inplace=True)
+
+# -------------------------------
+# 4. Data Filtering
+# -------------------------------
+# Example: Filter rows where column 'Age' > 30
+# (Change column name based on your CSV)
+if "Age" in df.columns:
+    filtered = df[df["Age"] > 30]
+    print("\nFiltered Rows (Age > 30):")
+    print(filtered)
+
+# -------------------------------
+# 5. Grouping & Aggregation
+# -------------------------------
+# Example: Find average salary by department
+if "Department" in df.columns and "Salary" in df.columns:
+    group_data = df.groupby("Department")["Salary"].mean()
+    print("\nAverage Salary by Department:")
+    print(group_data)
+
+# -------------------------------
+# 6. Data Visualization
+# -------------------------------
+# Example: Plot a bar chart for department-wise salary average
+if "Department" in df.columns and "Salary" in df.columns:
+    df.groupby("Department")["Salary"].mean().plot(kind="bar")
+    plt.title("Average Salary by Department")
+    plt.xlabel("Department")
+    plt.ylabel("Average Salary")
+    plt.show()
+
+# Example: Plot a line chart for numeric column
+numeric_cols = df.select_dtypes(include="number").columns
+
+if len(numeric_cols) > 0:
+    df[numeric_cols].plot()
+    plt.title("Numeric Columns Trend")
+    plt.xlabel("Index")
+    plt.ylabel("Values")
+    plt.show()
